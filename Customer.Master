@@ -1,0 +1,37 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Customer.Master.cs" Inherits="SolarSync.CustomerMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: Page.Title %> - SolarSync</title>
+    <link href="<%: ResolveUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/Content/SolarSync.css") %>" rel="stylesheet" />
+</head>
+<body>
+    <form runat="server">
+        <header class="module-header">
+            <a class="navbar-brand" runat="server" href="~/Customer/Dashboard.aspx"><span class="brand-mark">Solar</span>Sync</a>
+            <span class="module-welcome">Welcome, <asp:Literal ID="CustomerNameLiteral" runat="server" /></span>
+        </header>
+        <div class="module-shell">
+            <aside class="module-sidebar" aria-label="Customer navigation">
+                <nav class="nav flex-column">
+                    <a class="nav-link" runat="server" href="~/Customer/Dashboard.aspx">Dashboard</a>
+                    <a class="nav-link" runat="server" href="~/Customer/MyProjects.aspx">My Projects</a>
+                    <a class="nav-link" runat="server" href="~/Customer/Notifications.aspx">Notifications</a>
+                    <a class="nav-link" runat="server" href="~/Customer/ServiceRequest.aspx">Service Requests</a>
+                    <a class="nav-link" runat="server" href="~/Customer/Billing.aspx">Billing</a>
+                    <a class="nav-link" runat="server" href="~/Customer/Support.aspx">Support</a>
+                    <a class="nav-link" runat="server" href="~/Customer/Profile.aspx">Profile</a>
+                    <asp:LinkButton ID="LogoutButton" runat="server" CssClass="nav-link text-start" OnClick="LogoutButton_Click">Logout</asp:LinkButton>
+                </nav>
+            </aside>
+            <main class="module-content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+        <script src="<%: ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+    </form>
+</body>
+</html>
